@@ -63,9 +63,12 @@ Legend: [ ] todo · [~] in progress · [x] done (approved by Giulio)
 - [x] CP5 report in Italian (research/CP5-report.md) + stop (Giulio moved on to CP6 on 2026-11-30: "dammi tutto per far partire i 4 agenti")
 
 ## CP6 — Packaging + listing + business (4 agents, D-039; briefs in research/agents/)
-- [~] A2 laws gap: DE/FR/ES privacy + IT e-invoicing (branch cp6/laws)
-- [~] A3 listing/ copy, Agensi comparison, launch deal (branch cp6/listing)
-- [~] A4 QA: README per agent, non-Claude run, FieldSafe restore + a11y, screenshots (branch cp6/qa)
-- [ ] Lead: MAINTENANCE.md (missing, §16), merge laws → qa → listing, regenerate, refresh listing numbers
+- [x] A2 laws gap: DE/FR/ES privacy + IT e-invoicing (merged ea0b93c; report research/agents/A2-report.md)
+- [x] A3 listing/ copy, Agensi comparison, launch deal (merged af6afc0; report research/agents/A3-report.md)
+- [x] A4 QA: store.js IndexedDB fix, backup restore confirmed, DE genitives, pack-only check (merged; report research/agents/A4-report.md). Non-Claude run: not tested (Giulio's choice)
+- [x] Lead: merge, regenerate, README install fixed (D-043), MAINTENANCE.md (D-044), GDPR/ePrivacy cross-links, listing numbers (82 law files, 17 jurisdictions), CHANGELOG
+- [x] Public GitHub snapshot (D-041, tools/publish_public.py)
+- [ ] Listing screenshots: redo at desktop width — A4's are narrow, 03 shows the old 19-pass report, 06 is a mock session (not a real one)
+- [ ] Before go-live: native DE/ES review of FieldSafe strings (A4 list); screen-reader pass; A-003 legal reviewer
 - [ ] Upload ZIP via `package.py --release` + manifest
 - [ ] Final acceptance (§16) + final report in Italian + stop

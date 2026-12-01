@@ -33,11 +33,12 @@ export async function unlock(passphrase) {
   key = await deriveKey(passphrase, new Uint8Array(salt));
   const check = await request(tx("meta").get("check"));
   if (check) await decryptJSON(key, check); // throws on a wrong passphrase
-  else await request(tx("meta", "readwrite").put(await encryptJSON(key, "ok"), "check"));
+  else { const enc = await encryptJSON(key, "ok"); await request(tx("meta", "readwrite").put(enc, "check")); }
 }
 
 export async function put(record) {
-  await request(tx("records", "readwrite").put(await encryptJSON(key, record), record.id));
+  const enc = await encryptJSON(key, record);
+  await request(tx("records", "readwrite").put(enc, record.id));
   return record;
 }
 

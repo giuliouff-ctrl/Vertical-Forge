@@ -10,6 +10,7 @@
     "DOD-MVP-I18N-001": "i18n completeness test pass; native review open",
     "DOD-MVP-REL-001": "CycloneDX SBOM (no components)",
     "DOD-MVP-LEGAL-004": "Open items owned: A-003 product owner, R-002 developer",
-    "DOD-BUILD-QUAL-002": "Full Node test run, 23/23 pass"
+    "DOD-BUILD-QUAL-002": "Full Node test run, 23/23 pass",
+    "DOD-MVP-OPS-001": "Backup export confirmed via UI (file download 2026-12-01). Programmatic round-trip: makeBackup → clear → readBackup → verifyRecord hash 4c037e13 matches. store.js transaction bug found and fixed. See evidence/backup-restore-2026-12-01.md."
   }
 }

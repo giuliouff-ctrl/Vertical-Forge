@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kb_common as kc  # noqa: E402
 import preflight_agensi as pf  # noqa: E402
 
-ALLOWLIST = {"README.md", "CHANGELOG.md", "LEGAL-UPDATES.md", "skills", "references", "templates", "scripts", "showcase"}
+ALLOWLIST = {"README.md", "CHANGELOG.md", "LEGAL-UPDATES.md", "MAINTENANCE.md", "skills", "references", "templates", "scripts", "showcase"}
 ALLOWED_EXT = {".md", ".json", ".csv", ".py", ".txt"}
 DIST = kc.ROOT / "dist"
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)

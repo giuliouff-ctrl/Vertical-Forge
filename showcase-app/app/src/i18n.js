@@ -52,7 +52,7 @@ export const STRINGS = {
     newInspection: "Neue Begehung", site: "Standort", template: "Checkliste", start: "Starten", compliant: "Konform",
     nonCompliant: "Nicht konform", notApplicable: "Nicht zutreffend", likelihood: "Wahrscheinlichkeit (1-5)", severity: "Schwere (1-5)",
     description: "Beschreibung", actionOwner: "Verantwortlich für Maßnahme", actionDue: "Frist der Maßnahme", addPhoto: "Foto hinzufügen", save: "Speichern",
-    signInspector: "Unterschrift Prüfer", signSiteRep: "Unterschrift Standortvertreter", signerName: "Name des Unterzeichners",
+    signInspector: "Unterschrift des Prüfers", signSiteRep: "Unterschrift des Standortvertreters", signerName: "Name des Unterzeichners",
     clear: "Löschen", sign: "Unterschreiben", close: "Begehung abschließen", report: "Bericht", print: "Drucken / als PDF speichern",
     status_in_progress: "In Bearbeitung", status_closed: "Abgeschlossen", cannotClose: "Abschluss nicht möglich", recordHash: "Datensatz-Hash",
     templateVersion: "Checklisten-Version", finding: "Befund", rating: "Risikobewertung", noLocation: "kein Standort",
