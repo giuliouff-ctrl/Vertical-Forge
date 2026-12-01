@@ -68,7 +68,7 @@ Legend: [ ] todo · [~] in progress · [x] done (approved by Giulio)
 - [x] A4 QA: store.js IndexedDB fix, backup restore confirmed, DE genitives, pack-only check (merged; report research/agents/A4-report.md). Non-Claude run: not tested (Giulio's choice)
 - [x] Lead: merge, regenerate, README install fixed (D-043), MAINTENANCE.md (D-044), GDPR/ePrivacy cross-links, listing numbers (82 law files, 17 jurisdictions), CHANGELOG
 - [x] Public GitHub snapshot (D-041, tools/publish_public.py)
-- [ ] Listing screenshots: redo at desktop width — A4's are narrow, 03 shows the old 19-pass report, 06 is a mock session (not a real one)
+- [x] Listing screenshots redone by the lead at desktop width from real outputs (headless Chromium); mock session replaced by the benchmark (06-benchmark.png)
 - [ ] Before go-live: native DE/ES review of FieldSafe strings (A4 list); screen-reader pass; A-003 legal reviewer
 - [ ] Upload ZIP via `package.py --release` + manifest
 - [ ] Final acceptance (§16) + final report in Italian + stop
