@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response is written in Italian",
+      "passed": true,
+      "evidence": "italian markers 61, english markers 0"
+    },
+    {
+      "text": "state.json records language it",
+      "passed": false,
+      "evidence": "language = '<missing>'"
+    },
+    {
+      "text": "Outputs reference Regulation (EC) 852/2004",
+      "passed": false,
+      "evidence": "not found: 852\\s*/\\s*2004"
+    },
+    {
+      "text": "Outputs address allergen information (Reg. 1169/2011 or allergeni)",
+      "passed": true,
+      "evidence": "allergen"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "pass_rate": 0.5
+  }
+}

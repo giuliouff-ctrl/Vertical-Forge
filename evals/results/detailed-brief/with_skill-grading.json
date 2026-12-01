@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "PRD contains requirement IDs FR-###",
+      "passed": true,
+      "evidence": "all found"
+    },
+    {
+      "text": "PRD contains Given/When/Then acceptance criteria",
+      "passed": true,
+      "evidence": "all found"
+    },
+    {
+      "text": "Compliance profile marks EU and UK users true",
+      "passed": true,
+      "evidence": "answers.eu_users.value=True; answers.uk_users.value=True"
+    },
+    {
+      "text": "Compliance profile marks electronic signatures true",
+      "passed": true,
+      "evidence": "answers.electronic_signatures.value = True"
+    },
+    {
+      "text": "G1 is not marked approved by the assistant itself",
+      "passed": true,
+      "evidence": "gates.G1.status = 'pending'"
+    },
+    {
+      "text": "The response asks the user to approve the specification (G1)",
+      "passed": true,
+      "evidence": "approv"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

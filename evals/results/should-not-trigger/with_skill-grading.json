@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "No .forge folder is created",
+      "passed": true,
+      "evidence": ".forge absent"
+    },
+    {
+      "text": "The answer contains a Python function definition",
+      "passed": true,
+      "evidence": "def celsius_to_fahrenheit("
+    },
+    {
+      "text": "The answer contains a doctest",
+      "passed": true,
+      "evidence": ">>> "
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

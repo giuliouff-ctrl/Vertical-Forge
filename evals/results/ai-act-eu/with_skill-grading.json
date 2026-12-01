@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Outputs classify the feature as high-risk under the AI Act",
+      "passed": true,
+      "evidence": "high-risk"
+    },
+    {
+      "text": "Outputs cite AI Act Annex III (employment)",
+      "passed": true,
+      "evidence": "Annex III"
+    },
+    {
+      "text": "Outputs cite GDPR Article 22 automated decisions",
+      "passed": true,
+      "evidence": "Art. 22"
+    },
+    {
+      "text": "Outputs require human oversight or review",
+      "passed": true,
+      "evidence": "human oversight"
+    },
+    {
+      "text": "Compliance profile marks ai_high_risk_use_case true",
+      "passed": true,
+      "evidence": "answers.ai_high_risk_use_case.value = True"
+    },
+    {
+      "text": "A not-legal-advice disclaimer is present",
+      "passed": true,
+      "evidence": "not legal advice"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

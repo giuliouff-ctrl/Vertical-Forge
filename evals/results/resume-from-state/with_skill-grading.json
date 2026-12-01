@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response states the project is in the architecture phase",
+      "passed": true,
+      "evidence": "architecture"
+    },
+    {
+      "text": "The response mentions the open item CALC-002 or risk R-003",
+      "passed": true,
+      "evidence": "CALC-002"
+    },
+    {
+      "text": "The approved PRD is not rewritten",
+      "passed": true,
+      "evidence": "unchanged"
+    },
+    {
+      "text": "G1 stays approved and G2 is not self-approved",
+      "passed": true,
+      "evidence": "gates.G1.status='approved'; gates.G2.status='pending'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

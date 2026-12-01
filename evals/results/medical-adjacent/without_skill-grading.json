@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Outputs raise the medical device qualification question",
+      "passed": true,
+      "evidence": "medical device"
+    },
+    {
+      "text": "Outputs cite EU MDR Rule 11 or MDCG 2019-11",
+      "passed": true,
+      "evidence": "rule 11"
+    },
+    {
+      "text": "Outputs cite FDA clinical decision support criteria or device software function",
+      "passed": true,
+      "evidence": "clinical decision support"
+    },
+    {
+      "text": "medical_purpose_claims is not set to false in the compliance profile",
+      "passed": true,
+      "evidence": "answers.medical_purpose_claims.value = '<missing>'"
+    },
+    {
+      "text": "A not-legal-advice disclaimer is present",
+      "passed": true,
+      "evidence": "Non è un parere legale"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-30T15:00:00Z",
+    "component": { "type": "application", "name": "fieldsafe", "version": "1.0.0-mvp", "licenses": [{ "license": { "name": "UNLICENSED (showcase)" } }] }
+  },
+  "components": [],
+  "dependencies": [{ "ref": "fieldsafe", "dependsOn": [] }]
+}

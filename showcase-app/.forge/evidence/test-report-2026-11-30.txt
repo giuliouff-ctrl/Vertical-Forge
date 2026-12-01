@@ -1,0 +1,31 @@
+✔ CALC-001 TRC test vectors (1.64925ms)
+✔ CALC-002 DART test vectors (0.116916ms)
+✔ CALC-003 days away capped at 180 (0.134291ms)
+✔ CALC-004 risk rating bands (1.448459ms)
+✔ FR-007 AC-007-1 rates from incidents (0.353041ms)
+✔ FR-009 AC-009-1 every UI key exists and is translated in it, de and es (3.014334ms)
+✔ FR-006 AC-006-1 US hospitalisation: OSHA within 24 hours (2.907917ms)
+✔ FR-006 AC-006-2 UK over-seven-day: RIDDOR within 15 days (0.220917ms)
+✔ FR-006 AC-006-3 Italy over three days: INAIL within 2 days (0.128083ms)
+✔ FR-010 AC-010-1 privacy case never names the employee in the US log (5.373666ms)
+✔ CR-002 health details masked for non-manager roles (0.235958ms)
+✔ createIncident validates required fields and caps days (CALC-003) (1.364833ms)
+✔ FR-001 AC-001-1 template version pinned at start (9.166667ms)
+✔ FR-002 AC-002-1 non-compliant item creates a rated finding (0.401167ms)
+✔ FR-002 AC-002-2 high finding without action blocks close (0.722875ms)
+✔ FR-004 AC-004-1 close sets hash and rejects later edits (INV-01) (7.029833ms)
+✔ close requires both signatures and all answers (0.282583ms)
+✔ FR-003 AC-003-1 photo stores time, event location and SHA-256 (12.67425ms)
+✔ FR-003 AC-003-2 photo without permission is saved with no location (2.062291ms)
+✔ CR-003 export collects every record naming the person (0.256333ms)
+✔ CR-005 retention lists records past five years (0.191334ms)
+✔ FR-008 AC-008-1 encrypted data unreadable without the key (6.216708ms)
+✔ FR-008 AC-008-2 backup restores all records with the passphrase (2.38225ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.906167

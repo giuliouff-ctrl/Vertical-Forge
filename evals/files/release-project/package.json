@@ -1,0 +1,1 @@
+{ "name": "trailnotes", "version": "1.0.0", "private": true, "description": "Field notes app for park rangers (PWA + Capacitor)", "dependencies": { "@capacitor/core": "^6.1.0", "@capacitor/android": "^6.1.0", "@capacitor/ios": "^6.1.0" } }

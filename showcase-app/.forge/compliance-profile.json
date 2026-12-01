@@ -1,0 +1,259 @@
+{
+  "schema": "vertical-forge/compliance-profile@1",
+  "project": "FieldSafe",
+  "updated_at": "2026-11-30T10:00:00Z",
+  "answers": {
+    "eu_establishment": {
+      "value": true,
+      "justification": "Company established in Italy (showcase) (showcase product owner)"
+    },
+    "eu_users": {
+      "value": true,
+      "justification": "Customers in IT, DE, ES (showcase product owner)"
+    },
+    "eu_market_product": {
+      "value": true,
+      "justification": "Product sold on the EU market (showcase product owner)"
+    },
+    "it_users": {
+      "value": true,
+      "justification": "Italian sites (showcase product owner)"
+    },
+    "uk_users": {
+      "value": true,
+      "justification": "UK sites (showcase product owner)"
+    },
+    "us_users": {
+      "value": true,
+      "justification": "US sites (showcase product owner)"
+    },
+    "us_california_users": {
+      "value": "unknown",
+      "justification": "US states not decided (showcase product owner)"
+    },
+    "us_state_privacy_thresholds_met": {
+      "value": "unknown",
+      "justification": "Depends on customer volumes (showcase product owner)"
+    },
+    "ch_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "ca_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "quebec_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "br_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "au_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "jp_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "sg_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "in_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "kr_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "cn_users": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "cross_border_transfers": {
+      "value": false,
+      "justification": "Local-first: no data leaves the device in the MVP (showcase product owner)"
+    },
+    "processes_personal_data": {
+      "value": true,
+      "justification": "Names, signatures, injury details (showcase product owner)"
+    },
+    "special_category_data": {
+      "value": true,
+      "justification": "Injury details are health data (showcase product owner)"
+    },
+    "health_data": {
+      "value": true,
+      "justification": "Injury details (showcase product owner)"
+    },
+    "biometric_data": {
+      "value": false,
+      "justification": "Signatures are images, not used for identification (showcase product owner)"
+    },
+    "criminal_offence_data": {
+      "value": false,
+      "justification": "None (showcase product owner)"
+    },
+    "children_users": {
+      "value": false,
+      "justification": "Adult workers only (showcase product owner)"
+    },
+    "minors_data": {
+      "value": false,
+      "justification": "Young workers possible but not targeted; no special processing (showcase product owner)"
+    },
+    "employee_data": {
+      "value": true,
+      "justification": "Workers named in incidents (showcase product owner)"
+    },
+    "employee_monitoring": {
+      "value": false,
+      "justification": "Event-only GPS; no tracking (D-003) (showcase product owner)"
+    },
+    "location_tracking": {
+      "value": true,
+      "justification": "GPS at photo/signature events (showcase product owner)"
+    },
+    "financial_account_data": {
+      "value": false,
+      "justification": "None (showcase product owner)"
+    },
+    "cookies_or_tracking": {
+      "value": false,
+      "justification": "No analytics, no cookies beyond app storage (showcase product owner)"
+    },
+    "b2c": {
+      "value": false,
+      "justification": "B2B only (showcase product owner)"
+    },
+    "b2b": {
+      "value": true,
+      "justification": "Sold to employers (showcase product owner)"
+    },
+    "public_sector_customer": {
+      "value": "unknown",
+      "justification": "Municipal customers possible (showcase product owner)"
+    },
+    "us_federal_agency_customer": {
+      "value": false,
+      "justification": "Not targeted (showcase product owner)"
+    },
+    "law_enforcement_customer": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "healthcare_provider_customer": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "financial_entity_customer": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "food_business_customer": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "essential_entity_customer": {
+      "value": "unknown",
+      "justification": "Some customers may be NIS2 entities (showcase product owner)"
+    },
+    "evidential_outputs": {
+      "value": true,
+      "justification": "Reports used in inspections and disputes (showcase product owner)"
+    },
+    "workplace_safety_records": {
+      "value": true,
+      "justification": "Core purpose (showcase product owner)"
+    },
+    "food_safety_records": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "fda_regulated_records": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "electronic_signatures": {
+      "value": true,
+      "justification": "Inspector and site representative sign (showcase product owner)"
+    },
+    "invoicing": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "ai_features": {
+      "value": false,
+      "justification": "No AI in MVP (showcase product owner)"
+    },
+    "generative_ai_content": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "ai_high_risk_use_case": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "automated_decisions_significant": {
+      "value": false,
+      "justification": "Reportability is guidance; manager decides (showcase product owner)"
+    },
+    "medical_purpose_claims": {
+      "value": false,
+      "justification": "No medical purpose (showcase product owner)"
+    },
+    "connected_product": {
+      "value": false,
+      "justification": "Software only (showcase product owner)"
+    },
+    "user_generated_content": {
+      "value": false,
+      "justification": "No sharing between users (showcase product owner)"
+    },
+    "payments_processing": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "card_data_storage": {
+      "value": false,
+      "justification": "No (showcase product owner)"
+    },
+    "sells_digital_content_to_consumers": {
+      "value": false,
+      "justification": "B2B (showcase product owner)"
+    },
+    "eaa_covered_service": {
+      "value": false,
+      "justification": "B2B tool, not an EAA consumer service (showcase product owner)"
+    },
+    "server_sync_or_cloud": {
+      "value": false,
+      "justification": "Local-first MVP (showcase product owner)"
+    },
+    "uses_encryption": {
+      "value": true,
+      "justification": "AES-GCM at rest (showcase product owner)"
+    },
+    "exports_outside_eu_us": {
+      "value": true,
+      "justification": "UK customers; app store distribution worldwide (showcase product owner)"
+    },
+    "distributed_via_app_store": {
+      "value": true,
+      "justification": "Google Play (Android) (showcase product owner)"
+    },
+    "open_source_dependencies": {
+      "value": false,
+      "justification": "No third-party runtime dependencies (showcase product owner)"
+    },
+    "forensic_investigation": {
+      "value": false,
+      "justification": "Workplace safety records, not forensic investigation (showcase product owner)"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Dependency audit — 2026-11-30
+FieldSafe MVP has zero third-party runtime and development dependencies (app/package.json: no "dependencies", no "devDependencies").
+Tooling used only at build/test time: Node.js 25 built-in test runner, Python 3 http.server (local preview).
+Critical/high vulnerabilities in dependencies: none (no dependencies).

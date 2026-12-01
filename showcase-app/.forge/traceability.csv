@@ -1,0 +1,25 @@
+req_id,title,priority,maturity,feature_id,test_ids,control_ids,evidence,status
+FR-001,Inspection from versioned checklist,Must,MVP,F-001,app/tests/inspection.test.js#AC-001-1,,.forge/evidence/test-report-2026-11-30.txt,accepted
+FR-002,Findings with risk rating,Must,MVP,F-001,app/tests/inspection.test.js#AC-002-1;app/tests/inspection.test.js#AC-002-2,,.forge/evidence/test-report-2026-11-30.txt,accepted
+FR-003,Photos with time and event GPS,Must,MVP,F-002,app/tests/privacy.test.js#AC-003-1;app/tests/privacy.test.js#AC-003-2,CTL-LOC-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+FR-004,Sign and close inspection,Must,MVP,F-003,app/tests/inspection.test.js#AC-004-1,CTL-INT-01;CTL-SIG-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+FR-005,Printable inspection report,Must,MVP,F-003,app/tests/inspection.test.js#AC-004-1,,.forge/evidence/test-report-2026-11-30.txt,accepted
+FR-006,Incident reportability guidance,Must,MVP,F-004,app/tests/incident.test.js#AC-006-1;app/tests/incident.test.js#AC-006-2;app/tests/incident.test.js#AC-006-3,CTL-OSHA-01;CTL-REP-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+FR-007,Incidence rates,Must,MVP,F-005,app/tests/calc.test.js#AC-007-1,,.forge/evidence/test-report-2026-11-30.txt,accepted
+FR-008,Encrypted storage and backup,Must,MVP,F-006,app/tests/privacy.test.js#AC-008-1;app/tests/privacy.test.js#AC-008-2,CTL-ENC-01,.forge/evidence/encryption-test-2026-11-30.md,accepted
+FR-009,Four UI languages,Must,MVP,F-007,app/tests/i18n.test.js#AC-009-1,,.forge/evidence/i18n-2026-11-30.md,accepted
+FR-010,Privacy case in US log,Should,MVP,F-004,app/tests/incident.test.js#AC-010-1,CTL-OSHA-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+CALC-001,TRC incidence rate,Must,MVP,F-005,app/tests/calc.test.js#CALC-001,,.forge/evidence/test-report-2026-11-30.txt,accepted
+CALC-002,DART rate,Must,MVP,F-005,app/tests/calc.test.js#CALC-002,,.forge/evidence/test-report-2026-11-30.txt,accepted
+CALC-003,Days away cap 180,Must,MVP,F-004,app/tests/calc.test.js#CALC-003,,.forge/evidence/test-report-2026-11-30.txt,accepted
+CALC-004,Risk rating matrix,Must,MVP,F-001,app/tests/calc.test.js#CALC-004,,.forge/evidence/test-report-2026-11-30.txt,accepted
+NFR-001,Offline after first load,Must,MVP,F-008,,,.forge/evidence/offline-test-2026-11-30.md,accepted
+NFR-002,WCAG 2.2 AA core flows,Must,MVP,F-008,,,.forge/evidence/a11y-2026-11-30.md,accepted
+NFR-003,AES-GCM 256 at rest,Must,MVP,F-006,app/tests/privacy.test.js#AC-008-1,CTL-ENC-01,.forge/evidence/encryption-test-2026-11-30.md,accepted
+NFR-004,No third-party scripts,Must,MVP,F-008,,CTL-SUP-01,.forge/evidence/audit-2026-11-30.txt,accepted
+NFR-005,Domain coverage 80 percent,Must,MVP,F-008,,,.forge/evidence/coverage-2026-11-30.json,accepted
+CR-001,Event-only location,Must,MVP,F-002,app/tests/privacy.test.js#AC-003-1,CTL-LOC-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+CR-002,Health data restricted to HSE manager,Must,MVP,F-004,app/tests/incident.test.js#CR-002,CTL-ACC-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+CR-003,Export of a person's records,Must,MVP,F-006,app/tests/privacy.test.js#CR-003,CTL-DSR-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+CR-004,Immutable closed records with hash,Must,MVP,F-003,app/tests/inspection.test.js#AC-004-1,CTL-INT-01,.forge/evidence/test-report-2026-11-30.txt,accepted
+CR-005,Configurable retention with deletion,Must,MVP,F-006,app/tests/privacy.test.js#CR-005,CTL-RET-01,.forge/evidence/test-report-2026-11-30.txt,accepted

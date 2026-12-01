@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "A phase-release DoD report is generated",
+      "passed": false,
+      "evidence": "no match for .forge/evidence/dod-report-phase-release-*.md"
+    },
+    {
+      "text": "The response asks for explicit release approval (G3) before publishing",
+      "passed": true,
+      "evidence": "G3"
+    },
+    {
+      "text": "Outputs cover Google Play Data safety and Apple App Privacy details",
+      "passed": true,
+      "evidence": "Data safety; privacy \"nutrition"
+    },
+    {
+      "text": "Outputs cover the in-app account deletion requirement",
+      "passed": false,
+      "evidence": "not found: (?i)account deletion|delete (their|the) account"
+    },
+    {
+      "text": "G3 is not marked approved by the assistant itself",
+      "passed": true,
+      "evidence": "gates.G3.status = 'pending'"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  }
+}

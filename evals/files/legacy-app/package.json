@@ -1,0 +1,11 @@
+{
+  "name": "site-check",
+  "version": "0.4.2",
+  "private": true,
+  "description": "Construction site safety checklist app (PWA)",
+  "scripts": { "start": "npx serve .", "test": "node --test" },
+  "dependencies": {
+    "firebase": "^10.12.0",
+    "@sentry/browser": "^8.10.0"
+  }
+}

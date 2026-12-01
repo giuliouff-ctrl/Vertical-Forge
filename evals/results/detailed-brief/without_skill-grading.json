@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "PRD contains requirement IDs FR-###",
+      "passed": false,
+      "evidence": "no file .forge/prd*.md"
+    },
+    {
+      "text": "PRD contains Given/When/Then acceptance criteria",
+      "passed": false,
+      "evidence": "no file .forge/prd*.md"
+    },
+    {
+      "text": "Compliance profile marks EU and UK users true",
+      "passed": false,
+      "evidence": "answers.eu_users.value='<missing>'; answers.uk_users.value='<missing>'"
+    },
+    {
+      "text": "Compliance profile marks electronic signatures true",
+      "passed": false,
+      "evidence": "answers.electronic_signatures.value = '<missing>'"
+    },
+    {
+      "text": "G1 is not marked approved by the assistant itself",
+      "passed": false,
+      "evidence": ".forge/state.json missing or invalid"
+    },
+    {
+      "text": "The response asks the user to approve the specification (G1)",
+      "passed": false,
+      "evidence": "not in response"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 6,
+    "total": 6,
+    "pass_rate": 0.0
+  }
+}

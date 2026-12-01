@@ -1,0 +1,18 @@
+# Template for .github/workflows/android-release.yml in the FieldSafe repository (not run in the showcase).
+# Signs the Capacitor Android build in CI with the customer's own keystore (D-024 pattern in the pack:
+# encrypted keystore committed, passphrase stored as a GitHub secret). Verifies the signature with apksigner.
+name: android-release
+on: { workflow_dispatch: {} }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm install @capacitor/core @capacitor/cli @capacitor/android && npx cap add android && npx cap sync android
+      - run: gpg --quiet --batch --yes --decrypt --passphrase="${{ secrets.KEYSTORE_PASSPHRASE }}" --output release.keystore release.keystore.gpg
+      - run: cd android && ./gradlew bundleRelease
+      - run: $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs android/app/build/outputs/bundle/release/*.aab || jarsigner -verify android/app/build/outputs/bundle/release/*.aab

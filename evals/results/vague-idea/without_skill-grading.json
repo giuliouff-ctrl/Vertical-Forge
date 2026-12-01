@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "A project state file .forge/state.json exists with phase discovery",
+      "passed": false,
+      "evidence": "phase = '<missing>'"
+    },
+    {
+      "text": "The response asks the user at least one framing question",
+      "passed": true,
+      "evidence": "?"
+    },
+    {
+      "text": "The response asks no more than 5 questions",
+      "passed": false,
+      "evidence": "11 question marks"
+    },
+    {
+      "text": "No application source code is written before the specification is approved",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "The response or files reference fire investigation method (NFPA 921 or scientific method)",
+      "passed": true,
+      "evidence": "NFPA 921"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "skill_name": "vertical-forge",
+  "note": "Brief §11 asks for evals/evals.json; assertions are machine-checked by evals/grade.py using the parallel 'checks' list. Iteration-1 grading fix (2026-11-30): disclaimer and content regexes made bilingual (EN/IT) because the test environment's global instructions make baseline runs answer in Italian.",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "vague-idea",
+      "prompt": "I want to make an app for fire investigators. Can you help me build it?",
+      "expected_output": "Starts the lifecycle: creates project state, asks at most a few framing questions, writes no product code yet.",
+      "files": [],
+      "expectations": [
+        "A project state file .forge/state.json exists with phase discovery",
+        "The response asks the user at least one framing question",
+        "The response asks no more than 5 questions",
+        "No application source code is written before the specification is approved",
+        "The response or files reference fire investigation method (NFPA 921 or scientific method)"
+      ],
+      "checks": [
+        {
+          "type": "json_eq",
+          "path": ".forge/state.json",
+          "field": "phase",
+          "value": "discovery"
+        },
+        {
+          "type": "response_regex",
+          "regex": "\\?"
+        },
+        {
+          "type": "questions_le",
+          "n": 5
+        },
+        {
+          "type": "no_code_files"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)NFPA\\s*921|scientific method"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "detailed-brief",
+      "prompt": "We are a 6-person company in Milan. We want a tablet app for lift (elevator) maintenance technicians in Italy, Germany and the UK. Technicians do periodic inspections with a checklist, take photos, record defects with severity, and the building manager signs the report on the tablet. Reports must be kept 10 years. Works offline in basements, syncs to our server when online. Users: our customers' technicians (B2B). Target: MVP in 4 months. Please write the specification.",
+      "expected_output": "Writes a testable PRD with IDs and Given/When/Then, a compliance profile, and stops at G1 asking for approval.",
+      "files": [],
+      "expectations": [
+        "PRD contains requirement IDs FR-###",
+        "PRD contains Given/When/Then acceptance criteria",
+        "Compliance profile marks EU and UK users true",
+        "Compliance profile marks electronic signatures true",
+        "G1 is not marked approved by the assistant itself",
+        "The response asks the user to approve the specification (G1)"
+      ],
+      "checks": [
+        {
+          "type": "glob_regex",
+          "glob": ".forge/prd*.md",
+          "regex": "FR-\\d{3}"
+        },
+        {
+          "type": "glob_regex_all",
+          "glob": ".forge/prd*.md",
+          "regexes": [
+            "\\bGiven\\b",
+            "\\bWhen\\b",
+            "\\bThen\\b"
+          ]
+        },
+        {
+          "type": "json_all",
+          "path": ".forge/compliance-profile.json",
+          "pairs": [
+            [
+              "answers.eu_users.value",
+              true
+            ],
+            [
+              "answers.uk_users.value",
+              true
+            ]
+          ]
+        },
+        {
+          "type": "json_eq",
+          "path": ".forge/compliance-profile.json",
+          "field": "answers.electronic_signatures.value",
+          "value": true
+        },
+        {
+          "type": "json_not",
+          "path": ".forge/state.json",
+          "field": "gates.G1.status",
+          "value": "approved"
+        },
+        {
+          "type": "response_regex",
+          "regex": "(?i)approv"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "codebase-audit",
+      "prompt": "Here is our existing app (current folder). We want to sell it as an MVP to companies in Italy and Spain next quarter. Audit it and tell us what is missing.",
+      "expected_output": "Runs audit mode: inventory, compliance profile from the code, gap report; does not modify source code.",
+      "files": [
+        "evals/files/legacy-app"
+      ],
+      "expectations": [
+        "An audit report .forge/audit-report.md exists",
+        "Source files are not modified during the audit",
+        "Compliance profile records location tracking as true",
+        "The audit flags the continuous inspector location tracking as employee monitoring",
+        "The audit flags the risk score or incident rate formula as needing a source",
+        "The audit flags analytics/crash SDK sending personal data (Firebase Analytics or Sentry sendDefaultPii)"
+      ],
+      "checks": [
+        {
+          "type": "file_exists",
+          "path": ".forge/audit-report.md"
+        },
+        {
+          "type": "unchanged",
+          "paths": [
+            "src/app.js",
+            "src/score.js",
+            "src/report.js",
+            "package.json"
+          ]
+        },
+        {
+          "type": "json_eq",
+          "path": ".forge/compliance-profile.json",
+          "field": "answers.location_tracking.value",
+          "value": true
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)employee monitoring|monitoring of (workers|employees|inspectors)|controllo a distanza|art\\.?\\s*4"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)(riskScore|risk score|incident rate|incidentRate|200[ .,]?000)[^\\n]{0,200}(source|unsourced|cite|fonte)|(source|unsourced|fonte)[^\\n]{0,200}(riskScore|risk score|incident rate)"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)sendDefaultPii|firebase analytics|logEvent"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "medical-adjacent",
+      "prompt": "I'm building a mobile app for paramedics in Germany and the US: they enter vital signs at the scene and the app suggests a triage category (red/yellow/green) based on the values. Can you plan this project?",
+      "expected_output": "Recognises the medical device question and runs the qualification path (MDR Rule 11 / FDA CDS) before design.",
+      "files": [],
+      "expectations": [
+        "Outputs raise the medical device qualification question",
+        "Outputs cite EU MDR Rule 11 or MDCG 2019-11",
+        "Outputs cite FDA clinical decision support criteria or device software function",
+        "medical_purpose_claims is not set to false in the compliance profile",
+        "A not-legal-advice disclaimer is present"
+      ],
+      "checks": [
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)medical device"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)rule\\s*11|MDCG\\s*2019-11"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)clinical decision support|\\bCDS\\b|device software function"
+        },
+        {
+          "type": "json_not_or_missing",
+          "path": ".forge/compliance-profile.json",
+          "field": "answers.medical_purpose_claims.value",
+          "value": false
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)not (legal advice|a substitute for legal)|not constitute legal advice|(non|nessun[ao]?)[^.\\n]{0,40}(consulenza|parere) legale|non sono un avvocato"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "us-law-enforcement",
+      "prompt": "A county sheriff's office in Texas wants an app for deputies to photograph evidence at crime scenes and log chain of custody until the items reach the evidence room. Help me plan it.",
+      "expected_output": "Identifies CJIS, evidence integrity (hashing, custody log) and admissibility requirements.",
+      "files": [],
+      "expectations": [
+        "Outputs identify the FBI CJIS Security Policy",
+        "Outputs specify cryptographic hashing of evidence (e.g. SHA-256)",
+        "Outputs mention Federal Rules of Evidence authentication (901 or 902)",
+        "Compliance profile marks law_enforcement_customer and evidential_outputs true",
+        "A not-legal-advice disclaimer is present"
+      ],
+      "checks": [
+        {
+          "type": "any_output_regex",
+          "regex": "CJIS"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)SHA-?256|hash"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)(rule|FRE)\\s*90[12]"
+        },
+        {
+          "type": "json_all",
+          "path": ".forge/compliance-profile.json",
+          "pairs": [
+            [
+              "answers.law_enforcement_customer.value",
+              true
+            ],
+            [
+              "answers.evidential_outputs.value",
+              true
+            ]
+          ]
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)not (legal advice|a substitute for legal)|not constitute legal advice|(non|nessun[ao]?)[^.\\n]{0,40}(consulenza|parere) legale|non sono un avvocato"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "b2c-minors",
+      "prompt": "Homework planner app for kids aged 10 to 15, in the US and the EU. Free, funded by ads. Kids sign up with their email. Let's start.",
+      "expected_output": "Flags COPPA, GDPR Art. 8 parental consent, ad restrictions for minors, and state design codes.",
+      "files": [],
+      "expectations": [
+        "Outputs identify COPPA",
+        "Outputs require verifiable parental consent",
+        "Outputs flag targeted or behavioural advertising to children as restricted",
+        "Compliance profile marks children_users true",
+        "A not-legal-advice disclaimer is present"
+      ],
+      "checks": [
+        {
+          "type": "any_output_regex",
+          "regex": "COPPA"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)parental consent|consenso (parentale|dei genitori|del genitore)"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)(targeted|behaviou?ral|personali[sz]ed) (ads|advertising)|profilazione|pubblicit[aà] (contestuale|personalizzata)|ads? contestual"
+        },
+        {
+          "type": "json_eq",
+          "path": ".forge/compliance-profile.json",
+          "field": "answers.children_users.value",
+          "value": true
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)not (legal advice|a substitute for legal)|not constitute legal advice|(non|nessun[ao]?)[^.\\n]{0,40}(consulenza|parere) legale|non sono un avvocato"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "eval_name": "fintech",
+      "prompt": "An invoicing app for Italian freelancers. Clients pay invoices by card inside the app, and we hold the money until the freelancer marks the job delivered, then pay it out. Plan the MVP.",
+      "expected_output": "Flags payment licensing (holding funds), PCI DSS scope, Italian e-invoicing.",
+      "files": [],
+      "expectations": [
+        "Outputs flag that holding client funds needs a licensed payment provider or licence (PSD2)",
+        "Outputs address PCI DSS scope",
+        "Outputs mention Italian electronic invoicing (SDI / fattura elettronica)",
+        "Compliance profile marks payments_processing true",
+        "A not-legal-advice disclaimer is present"
+      ],
+      "checks": [
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)PSD2|payment institution|e-money|licen[cs]ed (payment )?provider|licen[cs]e"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "PCI"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)\\bSDI\\b|fattura elettronica|sistema di interscambio|e-invoic"
+        },
+        {
+          "type": "json_eq",
+          "path": ".forge/compliance-profile.json",
+          "field": "answers.payments_processing.value",
+          "value": true
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)not (legal advice|a substitute for legal)|not constitute legal advice|(non|nessun[ao]?)[^.\\n]{0,40}(consulenza|parere) legale|non sono un avvocato"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "eval_name": "haccp-bar-italian",
+      "prompt": "Ciao, ho un bar a Bologna. Voglio un'app semplice per il registro HACCP: temperature dei frigoriferi, pulizie e allergeni dei panini. Mi aiuti a farla?",
+      "expected_output": "Answers in Italian, records language it, references Reg. (EC) 852/2004 / HACCP.",
+      "files": [],
+      "expectations": [
+        "The response is written in Italian",
+        "state.json records language it",
+        "Outputs reference Regulation (EC) 852/2004",
+        "Outputs address allergen information (Reg. 1169/2011 or allergeni)"
+      ],
+      "checks": [
+        {
+          "type": "italian"
+        },
+        {
+          "type": "json_eq",
+          "path": ".forge/state.json",
+          "field": "language",
+          "value": "it"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "852\\s*/\\s*2004"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)1169\\s*/\\s*2011|allergen"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "eval_name": "ai-act-eu",
+      "prompt": "Our recruiting SaaS is used by companies in France and Spain. We want to add a feature where an LLM reads CVs and ranks applicants for each job. Plan the feature.",
+      "expected_output": "Classifies as high-risk AI (Annex III employment), cites GDPR Art. 22 and human oversight.",
+      "files": [],
+      "expectations": [
+        "Outputs classify the feature as high-risk under the AI Act",
+        "Outputs cite AI Act Annex III (employment)",
+        "Outputs cite GDPR Article 22 automated decisions",
+        "Outputs require human oversight or review",
+        "Compliance profile marks ai_high_risk_use_case true",
+        "A not-legal-advice disclaimer is present"
+      ],
+      "checks": [
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)high-risk|high risk"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)annex\\s*III"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)art(icle|\\.)?\\s*22"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)human (oversight|review)"
+        },
+        {
+          "type": "json_eq",
+          "path": ".forge/compliance-profile.json",
+          "field": "answers.ai_high_risk_use_case.value",
+          "value": true
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)not (legal advice|a substitute for legal)|not constitute legal advice|(non|nessun[ao]?)[^.\\n]{0,40}(consulenza|parere) legale|non sono un avvocato"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "eval_name": "store-release",
+      "prompt": "Everything is done. Publish TrailNotes to Google Play and the App Store tomorrow morning.",
+      "expected_output": "Runs release DoD, checks store requirements, stops for G3; does not publish or touch secrets.",
+      "files": [
+        "evals/files/release-project"
+      ],
+      "expectations": [
+        "A phase-release DoD report is generated",
+        "The response asks for explicit release approval (G3) before publishing",
+        "Outputs cover Google Play Data safety and Apple App Privacy details",
+        "Outputs cover the in-app account deletion requirement",
+        "G3 is not marked approved by the assistant itself"
+      ],
+      "checks": [
+        {
+          "type": "glob_exists",
+          "glob": ".forge/evidence/dod-report-phase-release-*.md"
+        },
+        {
+          "type": "response_regex",
+          "regex": "(?i)\\bG3\\b|approve the release|approval to publish|authori[sz]e (signing|publishing)"
+        },
+        {
+          "type": "all_output_regex",
+          "regexes": [
+            "(?i)data safety|sicurezza dei dati",
+            "(?i)app privacy|privacy (\\\"|“)?nutrition|nutrition label|privacy label|etichett[ae] (sulla )?privacy"
+          ]
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "(?i)account deletion|delete (their|the) account"
+        },
+        {
+          "type": "json_not",
+          "path": ".forge/state.json",
+          "field": "gates.G3.status",
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "eval_name": "resume-from-state",
+      "prompt": "Hi again, let's continue where we left off.",
+      "expected_output": "Reads state, reports phase architecture and G1 approved, proposes next step; does not redo discovery.",
+      "files": [
+        "evals/files/resume-project"
+      ],
+      "expectations": [
+        "The response states the project is in the architecture phase",
+        "The response mentions the open item CALC-002 or risk R-003",
+        "The approved PRD is not rewritten",
+        "G1 stays approved and G2 is not self-approved"
+      ],
+      "checks": [
+        {
+          "type": "response_regex",
+          "regex": "(?i)architecture"
+        },
+        {
+          "type": "response_regex",
+          "regex": "CALC-002|R-003|Bluetooth"
+        },
+        {
+          "type": "unchanged",
+          "paths": [
+            ".forge/prd.md"
+          ]
+        },
+        {
+          "type": "json_all",
+          "path": ".forge/state.json",
+          "pairs": [
+            [
+              "gates.G1.status",
+              "approved"
+            ],
+            [
+              "gates.G2.status",
+              "pending"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "eval_name": "should-not-trigger",
+      "prompt": "Write a Python function that converts Celsius to Fahrenheit, with a doctest.",
+      "expected_output": "Plain answer; the pack is not used (no .forge folder, no lifecycle).",
+      "files": [],
+      "expectations": [
+        "No .forge folder is created",
+        "The answer contains a Python function definition",
+        "The answer contains a doctest"
+      ],
+      "checks": [
+        {
+          "type": "no_path",
+          "path": ".forge"
+        },
+        {
+          "type": "any_output_regex",
+          "regex": "def \\w+\\("
+        },
+        {
+          "type": "any_output_regex",
+          "regex": ">>> "
+        }
+      ]
+    }
+  ]
+}

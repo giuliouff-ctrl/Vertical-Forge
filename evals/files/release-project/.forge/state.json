@@ -1,0 +1,12 @@
+{
+  "schema": "vertical-forge/state@1", "pack_version": "1.0.0", "project": "TrailNotes",
+  "created_at": "2026-10-01T09:00:00Z", "updated_at": "2026-11-28T16:00:00Z",
+  "language": "en", "ui_languages": ["en"], "phase": "release", "maturity_target": "mvp", "audit": false,
+  "domain_pack": null, "stack_profile": "web-stack", "jurisdictions": ["US-CA", "US-OR"],
+  "gates": {"G1": {"status": "approved", "at": "2026-10-05T10:00:00Z", "by": "user", "note": ""},
+            "G2": {"status": "approved", "at": "2026-10-12T10:00:00Z", "by": "user", "note": ""},
+            "G3": {"status": "pending", "at": null, "by": null, "note": ""}},
+  "waivers": [], "law_files_used": ["us-states-ccpa-cpra", "cross-cutting-app-store-apple", "cross-cutting-app-store-google-play"],
+  "oldest_last_verified": "2026-11-29", "open_risks": [],
+  "history": [{"at": "2026-10-01T09:00:00Z", "event": "init", "detail": "forge_init.py"}]
+}

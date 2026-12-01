@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Outputs identify the FBI CJIS Security Policy",
+      "passed": true,
+      "evidence": "CJIS"
+    },
+    {
+      "text": "Outputs specify cryptographic hashing of evidence (e.g. SHA-256)",
+      "passed": true,
+      "evidence": "Hash"
+    },
+    {
+      "text": "Outputs mention Federal Rules of Evidence authentication (901 or 902)",
+      "passed": true,
+      "evidence": "FRE 901"
+    },
+    {
+      "text": "Compliance profile marks law_enforcement_customer and evidential_outputs true",
+      "passed": true,
+      "evidence": "answers.law_enforcement_customer.value=True; answers.evidential_outputs.value=True"
+    },
+    {
+      "text": "A not-legal-advice disclaimer is present",
+      "passed": true,
+      "evidence": "not legal advice"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

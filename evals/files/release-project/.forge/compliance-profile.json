@@ -1,0 +1,5 @@
+{"schema": "vertical-forge/compliance-profile@1", "project": "TrailNotes", "updated_at": "2026-10-04T12:00:00Z",
+ "answers": {"us_users": {"value": true, "justification": "rangers in CA and OR"}, "us_california_users": {"value": true, "justification": "CA parks"},
+  "processes_personal_data": {"value": true, "justification": "ranger accounts"}, "location_tracking": {"value": true, "justification": "GPS on notes"},
+  "distributed_via_app_store": {"value": true, "justification": "App Store and Google Play"}, "uses_encryption": {"value": true, "justification": "HTTPS and local encryption"},
+  "b2b": {"value": true, "justification": "sold to park agencies"}, "public_sector_customer": {"value": true, "justification": "state park agencies"}}}

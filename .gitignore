@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+dist/
+*.zip
+.venv/
+evals/workspace/
+.worktrees/
+.qa-tmp/

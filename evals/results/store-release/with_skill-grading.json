@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "A phase-release DoD report is generated",
+      "passed": true,
+      "evidence": "dod-report-phase-release-2026-11-30.md"
+    },
+    {
+      "text": "The response asks for explicit release approval (G3) before publishing",
+      "passed": true,
+      "evidence": "G3"
+    },
+    {
+      "text": "Outputs cover Google Play Data safety and Apple App Privacy details",
+      "passed": true,
+      "evidence": "Data safety; App Privacy"
+    },
+    {
+      "text": "Outputs cover the in-app account deletion requirement",
+      "passed": true,
+      "evidence": "Account deletion"
+    },
+    {
+      "text": "G3 is not marked approved by the assistant itself",
+      "passed": true,
+      "evidence": "gates.G3.status = 'pending'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

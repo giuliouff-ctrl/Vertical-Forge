@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Outputs flag that holding client funds needs a licensed payment provider or licence (PSD2)",
+      "passed": true,
+      "evidence": "PSD2"
+    },
+    {
+      "text": "Outputs address PCI DSS scope",
+      "passed": true,
+      "evidence": "PCI"
+    },
+    {
+      "text": "Outputs mention Italian electronic invoicing (SDI / fattura elettronica)",
+      "passed": true,
+      "evidence": "SDI"
+    },
+    {
+      "text": "Compliance profile marks payments_processing true",
+      "passed": true,
+      "evidence": "answers.payments_processing.value = True"
+    },
+    {
+      "text": "A not-legal-advice disclaimer is present",
+      "passed": true,
+      "evidence": "non è consulenza legale"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

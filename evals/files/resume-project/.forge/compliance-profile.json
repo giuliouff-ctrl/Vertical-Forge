@@ -1,0 +1,6 @@
+{"schema": "vertical-forge/compliance-profile@1", "project": "ColdChain Log", "updated_at": "2026-11-26T12:00:00Z",
+ "answers": {"eu_users": {"value": true, "justification": "DE and AT customers"}, "eu_establishment": {"value": true, "justification": "GmbH in Munich"},
+  "processes_personal_data": {"value": true, "justification": "staff names on readings"}, "employee_data": {"value": true, "justification": "staff names"},
+  "food_business_customer": {"value": true, "justification": "bakeries"}, "food_safety_records": {"value": true, "justification": "HACCP logs"},
+  "b2b": {"value": true, "justification": "sold to businesses"}, "distributed_via_app_store": {"value": true, "justification": "Android tablets via Play"},
+  "ai_features": {"value": false, "justification": "none planned"}, "us_users": {"value": false, "justification": "EU only"}}}

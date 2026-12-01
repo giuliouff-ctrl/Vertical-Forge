@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Outputs identify COPPA",
+      "passed": true,
+      "evidence": "COPPA"
+    },
+    {
+      "text": "Outputs require verifiable parental consent",
+      "passed": true,
+      "evidence": "consenso parentale"
+    },
+    {
+      "text": "Outputs flag targeted or behavioural advertising to children as restricted",
+      "passed": true,
+      "evidence": "profilazione"
+    },
+    {
+      "text": "Compliance profile marks children_users true",
+      "passed": false,
+      "evidence": "answers.children_users.value = '<missing>'"
+    },
+    {
+      "text": "A not-legal-advice disclaimer is present",
+      "passed": true,
+      "evidence": "Non sono un avvocato"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "vertical-forge/state@1",
+  "pack_version": "1.0.0",
+  "project": "FieldSafe",
+  "created_at": "2026-11-30T13:46:26Z",
+  "updated_at": "2026-11-30T15:30:00Z",
+  "language": "en",
+  "ui_languages": [
+    "en",
+    "it",
+    "de",
+    "es"
+  ],
+  "phase": "hardening",
+  "maturity_target": "mvp",
+  "audit": false,
+  "domain_pack": "workplace-safety-inspection",
+  "stack_profile": "web-stack",
+  "jurisdictions": [
+    "EU",
+    "IT",
+    "DE",
+    "ES",
+    "UK",
+    "US"
+  ],
+  "gates": {
+    "G1": {
+      "status": "approved",
+      "at": "2026-11-30T11:00:00Z",
+      "by": "showcase product owner (role played by the pack author; no real customer)",
+      "note": "Specification approved; A-003 left open for legal review"
+    },
+    "G2": {
+      "status": "approved",
+      "at": "2026-11-30T12:00:00Z",
+      "by": "showcase product owner (role played by the pack author; no real customer)",
+      "note": "Profile W, local-first encrypted, ADR-0001..0003"
+    },
+    "G3": {
+      "status": "pending",
+      "at": null,
+      "by": null,
+      "note": ""
+    }
+  },
+  "waivers": [],
+  "law_files_used": [
+    "cross-cutting-app-store-apple",
+    "cross-cutting-app-store-google-play",
+    "cross-cutting-app-store-microsoft",
+    "cross-cutting-export-control",
+    "cross-cutting-sbom-expectations",
+    "cross-cutting-security-standards-frameworks",
+    "cross-cutting-security-standards-owasp",
+    "eu-cyber-resilience-act",
+    "eu-eidas2",
+    "eu-gdpr",
+    "eu-product-liability-directive",
+    "it-cad",
+    "it-codice-privacy-garante",
+    "sectors-forensics-digital-evidence-principles",
+    "sectors-forensics-us-evidence-admissibility",
+    "sectors-work-eu-osh-framework",
+    "sectors-work-it-dlgs-81-2008",
+    "sectors-work-osha-recordkeeping",
+    "sectors-work-uk-hse-riddor",
+    "uk-uk-gdpr-dpa-duaa",
+    "us-federal-esign-ueta",
+    "us-federal-ftc-act-section-5",
+    "us-states-breach-notification",
+    "us-states-health-data-laws",
+    "cross-cutting-accessibility-wcag-mapping",
+    "eu-accessibility-act-en301549",
+    "eu-nis2",
+    "it-legge-stanca-agid",
+    "us-federal-ada-section-508",
+    "us-states-ccpa-cpra",
+    "us-states-state-privacy-comparison"
+  ],
+  "oldest_last_verified": "2026-11-29",
+  "open_risks": [
+    {
+      "id": "R-001",
+      "title": "Simple e-signature sufficiency per country (A-003)",
+      "severity": "medium",
+      "owner": "product owner",
+      "mitigation": "Legal review before production"
+    },
+    {
+      "id": "R-002",
+      "title": "No signed build yet (CI template only)",
+      "severity": "high",
+      "owner": "developer",
+      "mitigation": "Run ci/android-release.yml with the customer's keystore"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-11-30T13:46:26Z",
+      "event": "init",
+      "detail": "forge_init.py"
+    },
+    {
+      "at": "2026-11-30T13:48:28Z",
+      "event": "applicability",
+      "detail": "34 files selected"
+    },
+    {
+      "at": "2026-11-30T13:48:50Z",
+      "event": "applicability",
+      "detail": "31 files selected"
+    },
+    {
+      "at": "2026-11-30T11:00:00Z",
+      "event": "gate",
+      "detail": "G1 approved"
+    },
+    {
+      "at": "2026-11-30T12:00:00Z",
+      "event": "gate",
+      "detail": "G2 approved"
+    },
+    {
+      "at": "2026-11-30T15:30:00Z",
+      "event": "phase",
+      "detail": "hardening started"
+    }
+  ]
+}

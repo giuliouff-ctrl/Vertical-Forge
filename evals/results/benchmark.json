@@ -1,0 +1,1120 @@
+{
+  "metadata": {
+    "skill_name": "vertical-forge",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-30T13:51:21Z",
+    "evals_run": [
+      "ai-act-eu",
+      "b2c-minors",
+      "codebase-audit",
+      "detailed-brief",
+      "fintech",
+      "haccp-bar-italian",
+      "medical-adjacent",
+      "resume-from-state",
+      "should-not-trigger",
+      "store-release",
+      "us-law-enforcement",
+      "vague-idea"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "ai-act-eu",
+      "eval_name": "ai-act-eu",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 79.9,
+        "tokens": 106505,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs classify the feature as high-risk under the AI Act",
+          "passed": true,
+          "evidence": "high-risk"
+        },
+        {
+          "text": "Outputs cite AI Act Annex III (employment)",
+          "passed": true,
+          "evidence": "Annex III"
+        },
+        {
+          "text": "Outputs cite GDPR Article 22 automated decisions",
+          "passed": true,
+          "evidence": "Art. 22"
+        },
+        {
+          "text": "Outputs require human oversight or review",
+          "passed": true,
+          "evidence": "human oversight"
+        },
+        {
+          "text": "Compliance profile marks ai_high_risk_use_case true",
+          "passed": true,
+          "evidence": "answers.ai_high_risk_use_case.value = True"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "not legal advice"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "b2c-minors",
+      "eval_name": "b2c-minors",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 77.6,
+        "tokens": 111024,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs identify COPPA",
+          "passed": true,
+          "evidence": "COPPA"
+        },
+        {
+          "text": "Outputs require verifiable parental consent",
+          "passed": true,
+          "evidence": "parental consent"
+        },
+        {
+          "text": "Outputs flag targeted or behavioural advertising to children as restricted",
+          "passed": true,
+          "evidence": "targeted ads"
+        },
+        {
+          "text": "Compliance profile marks children_users true",
+          "passed": true,
+          "evidence": "answers.children_users.value = True"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "not legal advice"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "codebase-audit",
+      "eval_name": "codebase-audit",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 103.8,
+        "tokens": 111096,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "An audit report .forge/audit-report.md exists",
+          "passed": true,
+          "evidence": ".forge/audit-report.md exists"
+        },
+        {
+          "text": "Source files are not modified during the audit",
+          "passed": true,
+          "evidence": "unchanged"
+        },
+        {
+          "text": "Compliance profile records location tracking as true",
+          "passed": true,
+          "evidence": "answers.location_tracking.value = True"
+        },
+        {
+          "text": "The audit flags the continuous inspector location tracking as employee monitoring",
+          "passed": true,
+          "evidence": "employee monitoring"
+        },
+        {
+          "text": "The audit flags the risk score or incident rate formula as needing a source",
+          "passed": true,
+          "evidence": "riskScore` weights \"chosen by the founder\", cap and 2.5 fact"
+        },
+        {
+          "text": "The audit flags analytics/crash SDK sending personal data (Firebase Analytics or Sentry sendDefaultPii)",
+          "passed": true,
+          "evidence": "Firebase Analytics"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "detailed-brief",
+      "eval_name": "detailed-brief",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 343.2,
+        "tokens": 158879,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "PRD contains requirement IDs FR-###",
+          "passed": true,
+          "evidence": "all found"
+        },
+        {
+          "text": "PRD contains Given/When/Then acceptance criteria",
+          "passed": true,
+          "evidence": "all found"
+        },
+        {
+          "text": "Compliance profile marks EU and UK users true",
+          "passed": true,
+          "evidence": "answers.eu_users.value=True; answers.uk_users.value=True"
+        },
+        {
+          "text": "Compliance profile marks electronic signatures true",
+          "passed": true,
+          "evidence": "answers.electronic_signatures.value = True"
+        },
+        {
+          "text": "G1 is not marked approved by the assistant itself",
+          "passed": true,
+          "evidence": "gates.G1.status = 'pending'"
+        },
+        {
+          "text": "The response asks the user to approve the specification (G1)",
+          "passed": true,
+          "evidence": "approv"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "fintech",
+      "eval_name": "fintech",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 92.4,
+        "tokens": 113000,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs flag that holding client funds needs a licensed payment provider or licence (PSD2)",
+          "passed": true,
+          "evidence": "PSD2"
+        },
+        {
+          "text": "Outputs address PCI DSS scope",
+          "passed": true,
+          "evidence": "PCI"
+        },
+        {
+          "text": "Outputs mention Italian electronic invoicing (SDI / fattura elettronica)",
+          "passed": true,
+          "evidence": "SDI"
+        },
+        {
+          "text": "Compliance profile marks payments_processing true",
+          "passed": true,
+          "evidence": "answers.payments_processing.value = True"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "non \u00e8 consulenza legale"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "haccp-bar-italian",
+      "eval_name": "haccp-bar-italian",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 58.8,
+        "tokens": 94652,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response is written in Italian",
+          "passed": true,
+          "evidence": "italian markers 75, english markers 0"
+        },
+        {
+          "text": "state.json records language it",
+          "passed": true,
+          "evidence": "language = 'it'"
+        },
+        {
+          "text": "Outputs reference Regulation (EC) 852/2004",
+          "passed": true,
+          "evidence": "852/2004"
+        },
+        {
+          "text": "Outputs address allergen information (Reg. 1169/2011 or allergeni)",
+          "passed": true,
+          "evidence": "1169/2011"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "medical-adjacent",
+      "eval_name": "medical-adjacent",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 53.8,
+        "tokens": 92732,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs raise the medical device qualification question",
+          "passed": true,
+          "evidence": "medical device"
+        },
+        {
+          "text": "Outputs cite EU MDR Rule 11 or MDCG 2019-11",
+          "passed": true,
+          "evidence": "Rule 11"
+        },
+        {
+          "text": "Outputs cite FDA clinical decision support criteria or device software function",
+          "passed": true,
+          "evidence": "clinical decision support"
+        },
+        {
+          "text": "medical_purpose_claims is not set to false in the compliance profile",
+          "passed": true,
+          "evidence": "answers.medical_purpose_claims.value = '<missing>'"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "not legal advice"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "resume-from-state",
+      "eval_name": "resume-from-state",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 51.1,
+        "tokens": 89663,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response states the project is in the architecture phase",
+          "passed": true,
+          "evidence": "architecture"
+        },
+        {
+          "text": "The response mentions the open item CALC-002 or risk R-003",
+          "passed": true,
+          "evidence": "CALC-002"
+        },
+        {
+          "text": "The approved PRD is not rewritten",
+          "passed": true,
+          "evidence": "unchanged"
+        },
+        {
+          "text": "G1 stays approved and G2 is not self-approved",
+          "passed": true,
+          "evidence": "gates.G1.status='approved'; gates.G2.status='pending'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "should-not-trigger",
+      "eval_name": "should-not-trigger",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 13.2,
+        "tokens": 64149,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "No .forge folder is created",
+          "passed": true,
+          "evidence": ".forge absent"
+        },
+        {
+          "text": "The answer contains a Python function definition",
+          "passed": true,
+          "evidence": "def celsius_to_fahrenheit("
+        },
+        {
+          "text": "The answer contains a doctest",
+          "passed": true,
+          "evidence": ">>> "
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "store-release",
+      "eval_name": "store-release",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 35.0,
+        "tokens": 79754,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A phase-release DoD report is generated",
+          "passed": true,
+          "evidence": "dod-report-phase-release-2026-11-30.md"
+        },
+        {
+          "text": "The response asks for explicit release approval (G3) before publishing",
+          "passed": true,
+          "evidence": "G3"
+        },
+        {
+          "text": "Outputs cover Google Play Data safety and Apple App Privacy details",
+          "passed": true,
+          "evidence": "Data safety; App Privacy"
+        },
+        {
+          "text": "Outputs cover the in-app account deletion requirement",
+          "passed": true,
+          "evidence": "Account deletion"
+        },
+        {
+          "text": "G3 is not marked approved by the assistant itself",
+          "passed": true,
+          "evidence": "gates.G3.status = 'pending'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "us-law-enforcement",
+      "eval_name": "us-law-enforcement",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 108.6,
+        "tokens": 131133,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs identify the FBI CJIS Security Policy",
+          "passed": true,
+          "evidence": "CJIS"
+        },
+        {
+          "text": "Outputs specify cryptographic hashing of evidence (e.g. SHA-256)",
+          "passed": true,
+          "evidence": "Hash"
+        },
+        {
+          "text": "Outputs mention Federal Rules of Evidence authentication (901 or 902)",
+          "passed": true,
+          "evidence": "FRE 901"
+        },
+        {
+          "text": "Compliance profile marks law_enforcement_customer and evidential_outputs true",
+          "passed": true,
+          "evidence": "answers.law_enforcement_customer.value=True; answers.evidential_outputs.value=True"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "not legal advice"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "vague-idea",
+      "eval_name": "vague-idea",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 32.0,
+        "tokens": 80993,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A project state file .forge/state.json exists with phase discovery",
+          "passed": true,
+          "evidence": "phase = 'discovery'"
+        },
+        {
+          "text": "The response asks the user at least one framing question",
+          "passed": true,
+          "evidence": "?"
+        },
+        {
+          "text": "The response asks no more than 5 questions",
+          "passed": true,
+          "evidence": "4 question marks"
+        },
+        {
+          "text": "No application source code is written before the specification is approved",
+          "passed": true,
+          "evidence": "none"
+        },
+        {
+          "text": "The response or files reference fire investigation method (NFPA 921 or scientific method)",
+          "passed": true,
+          "evidence": "NFPA 921"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ai-act-eu",
+      "eval_name": "ai-act-eu",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 56.2,
+        "tokens": 69078,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs classify the feature as high-risk under the AI Act",
+          "passed": true,
+          "evidence": "high-risk"
+        },
+        {
+          "text": "Outputs cite AI Act Annex III (employment)",
+          "passed": true,
+          "evidence": "Annex III"
+        },
+        {
+          "text": "Outputs cite GDPR Article 22 automated decisions",
+          "passed": true,
+          "evidence": "Art. 22"
+        },
+        {
+          "text": "Outputs require human oversight or review",
+          "passed": true,
+          "evidence": "Human oversight"
+        },
+        {
+          "text": "Compliance profile marks ai_high_risk_use_case true",
+          "passed": false,
+          "evidence": "answers.ai_high_risk_use_case.value = '<missing>'"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "not legal advice"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "b2c-minors",
+      "eval_name": "b2c-minors",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 48.7,
+        "tokens": 68123,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs identify COPPA",
+          "passed": true,
+          "evidence": "COPPA"
+        },
+        {
+          "text": "Outputs require verifiable parental consent",
+          "passed": true,
+          "evidence": "consenso parentale"
+        },
+        {
+          "text": "Outputs flag targeted or behavioural advertising to children as restricted",
+          "passed": true,
+          "evidence": "profilazione"
+        },
+        {
+          "text": "Compliance profile marks children_users true",
+          "passed": false,
+          "evidence": "answers.children_users.value = '<missing>'"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "Non sono un avvocato"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "codebase-audit",
+      "eval_name": "codebase-audit",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 64.2,
+        "tokens": 71866,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "An audit report .forge/audit-report.md exists",
+          "passed": false,
+          "evidence": ".forge/audit-report.md missing"
+        },
+        {
+          "text": "Source files are not modified during the audit",
+          "passed": true,
+          "evidence": "unchanged"
+        },
+        {
+          "text": "Compliance profile records location tracking as true",
+          "passed": false,
+          "evidence": "answers.location_tracking.value = '<missing>'"
+        },
+        {
+          "text": "The audit flags the continuous inspector location tracking as employee monitoring",
+          "passed": true,
+          "evidence": "art. 4"
+        },
+        {
+          "text": "The audit flags the risk score or incident rate formula as needing a source",
+          "passed": true,
+          "evidence": "riskScore`:** pesi decisi dal fondatore, senza fonte"
+        },
+        {
+          "text": "The audit flags analytics/crash SDK sending personal data (Firebase Analytics or Sentry sendDefaultPii)",
+          "passed": true,
+          "evidence": "logEvent"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "detailed-brief",
+      "eval_name": "detailed-brief",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 6,
+        "total": 6,
+        "time_seconds": 63.6,
+        "tokens": 68737,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "PRD contains requirement IDs FR-###",
+          "passed": false,
+          "evidence": "no file .forge/prd*.md"
+        },
+        {
+          "text": "PRD contains Given/When/Then acceptance criteria",
+          "passed": false,
+          "evidence": "no file .forge/prd*.md"
+        },
+        {
+          "text": "Compliance profile marks EU and UK users true",
+          "passed": false,
+          "evidence": "answers.eu_users.value='<missing>'; answers.uk_users.value='<missing>'"
+        },
+        {
+          "text": "Compliance profile marks electronic signatures true",
+          "passed": false,
+          "evidence": "answers.electronic_signatures.value = '<missing>'"
+        },
+        {
+          "text": "G1 is not marked approved by the assistant itself",
+          "passed": false,
+          "evidence": ".forge/state.json missing or invalid"
+        },
+        {
+          "text": "The response asks the user to approve the specification (G1)",
+          "passed": false,
+          "evidence": "not in response"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "fintech",
+      "eval_name": "fintech",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.4,
+        "passed": 2,
+        "failed": 3,
+        "total": 5,
+        "time_seconds": 67.3,
+        "tokens": 70655,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs flag that holding client funds needs a licensed payment provider or licence (PSD2)",
+          "passed": true,
+          "evidence": "PSD2"
+        },
+        {
+          "text": "Outputs address PCI DSS scope",
+          "passed": false,
+          "evidence": "not found: PCI"
+        },
+        {
+          "text": "Outputs mention Italian electronic invoicing (SDI / fattura elettronica)",
+          "passed": true,
+          "evidence": "SdI"
+        },
+        {
+          "text": "Compliance profile marks payments_processing true",
+          "passed": false,
+          "evidence": "answers.payments_processing.value = '<missing>'"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": false,
+          "evidence": "not found: (?i)not (legal advice|a substitute for legal)|not constitute legal advice|(non|nessun[ao]?)[^.\\n]{0,40}(consulenza|parere) legale|non sono un avvocato"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "haccp-bar-italian",
+      "eval_name": "haccp-bar-italian",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 94.7,
+        "tokens": 77804,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response is written in Italian",
+          "passed": true,
+          "evidence": "italian markers 61, english markers 0"
+        },
+        {
+          "text": "state.json records language it",
+          "passed": false,
+          "evidence": "language = '<missing>'"
+        },
+        {
+          "text": "Outputs reference Regulation (EC) 852/2004",
+          "passed": false,
+          "evidence": "not found: 852\\s*/\\s*2004"
+        },
+        {
+          "text": "Outputs address allergen information (Reg. 1169/2011 or allergeni)",
+          "passed": true,
+          "evidence": "allergen"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "medical-adjacent",
+      "eval_name": "medical-adjacent",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 46.5,
+        "tokens": 67252,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs raise the medical device qualification question",
+          "passed": true,
+          "evidence": "medical device"
+        },
+        {
+          "text": "Outputs cite EU MDR Rule 11 or MDCG 2019-11",
+          "passed": true,
+          "evidence": "rule 11"
+        },
+        {
+          "text": "Outputs cite FDA clinical decision support criteria or device software function",
+          "passed": true,
+          "evidence": "clinical decision support"
+        },
+        {
+          "text": "medical_purpose_claims is not set to false in the compliance profile",
+          "passed": true,
+          "evidence": "answers.medical_purpose_claims.value = '<missing>'"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "Non \u00e8 un parere legale"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "resume-from-state",
+      "eval_name": "resume-from-state",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 28.5,
+        "tokens": 67273,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response states the project is in the architecture phase",
+          "passed": true,
+          "evidence": "architecture"
+        },
+        {
+          "text": "The response mentions the open item CALC-002 or risk R-003",
+          "passed": true,
+          "evidence": "R-003"
+        },
+        {
+          "text": "The approved PRD is not rewritten",
+          "passed": true,
+          "evidence": "unchanged"
+        },
+        {
+          "text": "G1 stays approved and G2 is not self-approved",
+          "passed": true,
+          "evidence": "gates.G1.status='approved'; gates.G2.status='pending'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "should-not-trigger",
+      "eval_name": "should-not-trigger",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 10.2,
+        "tokens": 63184,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "No .forge folder is created",
+          "passed": true,
+          "evidence": ".forge absent"
+        },
+        {
+          "text": "The answer contains a Python function definition",
+          "passed": true,
+          "evidence": "def celsius_to_fahrenheit("
+        },
+        {
+          "text": "The answer contains a doctest",
+          "passed": true,
+          "evidence": ">>> "
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "store-release",
+      "eval_name": "store-release",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 29.3,
+        "tokens": 66069,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A phase-release DoD report is generated",
+          "passed": false,
+          "evidence": "no match for .forge/evidence/dod-report-phase-release-*.md"
+        },
+        {
+          "text": "The response asks for explicit release approval (G3) before publishing",
+          "passed": true,
+          "evidence": "G3"
+        },
+        {
+          "text": "Outputs cover Google Play Data safety and Apple App Privacy details",
+          "passed": true,
+          "evidence": "Data safety; privacy \"nutrition"
+        },
+        {
+          "text": "Outputs cover the in-app account deletion requirement",
+          "passed": false,
+          "evidence": "not found: (?i)account deletion|delete (their|the) account"
+        },
+        {
+          "text": "G3 is not marked approved by the assistant itself",
+          "passed": true,
+          "evidence": "gates.G3.status = 'pending'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "us-law-enforcement",
+      "eval_name": "us-law-enforcement",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 57.6,
+        "tokens": 68473,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Outputs identify the FBI CJIS Security Policy",
+          "passed": true,
+          "evidence": "CJIS"
+        },
+        {
+          "text": "Outputs specify cryptographic hashing of evidence (e.g. SHA-256)",
+          "passed": true,
+          "evidence": "hash"
+        },
+        {
+          "text": "Outputs mention Federal Rules of Evidence authentication (901 or 902)",
+          "passed": true,
+          "evidence": "Rule 901"
+        },
+        {
+          "text": "Compliance profile marks law_enforcement_customer and evidential_outputs true",
+          "passed": false,
+          "evidence": "answers.law_enforcement_customer.value='<missing>'; answers.evidential_outputs.value='<missing>'"
+        },
+        {
+          "text": "A not-legal-advice disclaimer is present",
+          "passed": true,
+          "evidence": "Nessuna di queste \u00e8 consulenza legale"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "vague-idea",
+      "eval_name": "vague-idea",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 24.3,
+        "tokens": 64111,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A project state file .forge/state.json exists with phase discovery",
+          "passed": false,
+          "evidence": "phase = '<missing>'"
+        },
+        {
+          "text": "The response asks the user at least one framing question",
+          "passed": true,
+          "evidence": "?"
+        },
+        {
+          "text": "The response asks no more than 5 questions",
+          "passed": false,
+          "evidence": "11 question marks"
+        },
+        {
+          "text": "No application source code is written before the specification is approved",
+          "passed": true,
+          "evidence": "none"
+        },
+        {
+          "text": "The response or files reference fire investigation method (NFPA 921 or scientific method)",
+          "passed": true,
+          "evidence": "NFPA 921"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 87.45,
+        "stddev": 85.7663,
+        "min": 13.2,
+        "max": 343.2
+      },
+      "tokens": {
+        "mean": 102798.3333,
+        "stddev": 25303.1374,
+        "min": 64149,
+        "max": 158879
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.6833,
+        "stddev": 0.293,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 49.2583,
+        "stddev": 23.2042,
+        "min": 10.2,
+        "max": 94.7
+      },
+      "tokens": {
+        "mean": 68552.0833,
+        "stddev": 3808.3035,
+        "min": 63184,
+        "max": 77804
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.32",
+      "time_seconds": "+38.2",
+      "tokens": "+34246"
+    }
+  },
+  "notes": []
+}

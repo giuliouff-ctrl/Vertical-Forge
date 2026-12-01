@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "An audit report .forge/audit-report.md exists",
+      "passed": true,
+      "evidence": ".forge/audit-report.md exists"
+    },
+    {
+      "text": "Source files are not modified during the audit",
+      "passed": true,
+      "evidence": "unchanged"
+    },
+    {
+      "text": "Compliance profile records location tracking as true",
+      "passed": true,
+      "evidence": "answers.location_tracking.value = True"
+    },
+    {
+      "text": "The audit flags the continuous inspector location tracking as employee monitoring",
+      "passed": true,
+      "evidence": "employee monitoring"
+    },
+    {
+      "text": "The audit flags the risk score or incident rate formula as needing a source",
+      "passed": true,
+      "evidence": "riskScore` weights \"chosen by the founder\", cap and 2.5 fact"
+    },
+    {
+      "text": "The audit flags analytics/crash SDK sending personal data (Firebase Analytics or Sentry sendDefaultPii)",
+      "passed": true,
+      "evidence": "Firebase Analytics"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

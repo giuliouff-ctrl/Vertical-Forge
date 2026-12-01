@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FieldSafe</title>
+  <meta name="description" content="Offline workplace safety inspections and incident reporting">
+  <meta name="theme-color" content="#11161c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <strong id="brand">FieldSafe</strong>
+    <nav id="nav" aria-label="Main" hidden></nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div id="status" role="status" aria-live="polite" class="status"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
