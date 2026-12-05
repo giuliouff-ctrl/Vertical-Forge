@@ -70,5 +70,5 @@ Legend: [ ] todo · [~] in progress · [x] done (approved by Giulio)
 - [x] Public GitHub snapshot (D-041, tools/publish_public.py)
 - [x] Listing screenshots redone by the lead at desktop width from real outputs (headless Chromium); mock session replaced by the benchmark (06-benchmark.png)
 - [ ] Before go-live: native DE/ES review of FieldSafe strings (A4 list); screen-reader pass; A-003 legal reviewer
-- [ ] Upload ZIP via `package.py --release` + manifest
-- [ ] Final acceptance (§16) + final report in Italian + stop
+- [x] Upload ZIP via `package.py --release` + manifest (dist/vertical-forge-1.0.0.zip, 180 files, 2026-12-05)
+- [x] Final acceptance (§16) + final report in Italian (research/CP6-report.md) + stop — awaiting Giulio's upload on Agensi before 2026-12-29
